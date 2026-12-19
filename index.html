@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Portfolio</title>
+  <style>
+    body {
+      max-width: 780px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      color: #222;
+    }
+    h1 { margin-bottom: 0; }
+    h2 { margin-bottom: 0; font-size: 1.2rem; }
+    .date { color: #666; margin: 0; }
+    p { margin: 0.3rem 0; }
+    a { color: #0645ad; }
+
+    .card {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      margin: 2rem 0;
+    }
+    .card img {
+      display: block;
+      width: 80%;
+      /* aspect-ratio: 16 / 9; */
+      object-fit: cover;
+      /* border: 0.3px solid #eee; */
+      margin: 0.8rem auto;
+    }
+    .card h3 { margin: 0; font-size: 1rem; }
+    .card ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+    .card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.card .tags li {
+  background: #f0f0f0;
+  color: #444;
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 5px;
+}
+
+.subtitle {
+  color: #666;
+  margin: 0.2rem 0 0;
+}
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 3px solid #ddd;
+  color: #555;
+}
+blockquote p { margin: 0; }
+.links { margin: 1rem 0 0; }
+.section {
+  margin-top: 3rem;
+  padding-bottom: 0.3rem;
+  /* border-bottom: 1px solid #ddd; */
+}
+
+
+  </style>
+</head>
+<body>
+
+<h1>Kenneth Koh</h1>
+<p class="subtitle">Undergraduate at SUTD (Singapore University of Technology and Design) &middot; Sep 2023 – May 2027</p>
+
+<blockquote>
+  <p>Course of Study: Engineering Systems and Design &middot Minor in Design Technology and Society</p>
+</blockquote>
+
+<p class="links">
+  <a href="mailto:kenneth_koh@mymail.sutd.edu.sg">Email</a> &middot;
+  <a href="https://github.com/andantemoss">GitHub</a> &middot;
+  <a href="https://linkedin.com/in/kenneth-koh-0705b832a">LinkedIn</a>
+</p>
+
+<h2 class="section">Projects</h2>
+
+  <hr>
+  
+
+    <div class="card">
+  <h3>GPT-2 Re-implementation and Multilingual Transfer Learning</h3>
+  <p><em>50.040 Natural Language Processing (Team Project)</em></p>
+  <ul class="tags">
+    <li>Pytorch</li>
+    <li>GPT-2</li>
+  </ul>
+  <ul>
+    <li>Reimplemented GPT-2 and evaluated full fine-tuning and LoRA on XNLI, achieving 83.2% test accuracy. Analyzed multilingual vocabulary, tokenizer fertility and transformer interpretability. (<a href="#">Report</a>)</li>
+  </ul>
+  </div>
+
+  <div class="card">
+    <h3>Human Factors Study of Reading Interfaces </h3>
+    <p><em>50.006 User Interface Implementation and Design (Human-Computer Interaction)</em></p>
+
+    <ul class="tags">
+    <li>TypeScript</li>
+    <li>Tailwind CSS</li>
+    <li>Supabase</li>
+    <li>Cloudflare</li>
+  </ul>
+    <img src="images/uiux.png" alt="UserInterfaceHeatmap" loading="lazy">
+
+    <ul>
+    <li>Built a reading tool and conducted 3 rounds of user studies with 25+ prolific crowdsourced and in-person sessions to evaluate the impact of interface layout on focus and reading comprehension. (<a href="#">Poster</a>)</li>
+      <li><a href="https://adc393f7.weread-app-80o.pages.dev">Demo Link ↗</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>How Well Do LLM Agents Simulate Survey Responses after a Healthcare Intervention?</h3>
+    <p><em>A*STAR Genome Institute of Singapore (Internship)</em></p>
+    <ul class="tags">
+    <li>Local LLMs</li>
+    <li>Statsmodels</li>
+    <li>Python</li>
+  </ul>
+    <img src="images/llm_soc.png" alt="Poster for the reading interface study" loading="lazy" style="width: 99%; height: auto;">
+
+    <ul>
+        <li>Research conducted as part of A*STAR Research Internship (<a href="https://arxiv.org/abs/2609.07141">ArXiv Preprint ↗</a>)</li>
+        <li>Aimed to study suitability of using Local LLM Agents to study receptiveness to public health awareness material(s)</li>
+    </ul>
+    </div>
+
+<div class="card">
+  <h3>River Pollution Modelling using PDEs / ODEs</h3>
+  <p><em>99.500 Applied Mathematics for Engineering (Team Project)</em></p>
+   <ul class="tags">
+    <li>Python</li>
+    <li>Matplotlib</li>
+  </ul>
+  <ul>
+    <img src="images/river_pollution.png" alt="River pollution" loading="lazy" style="width: 60%; height: auto;">
+    <li>Inspired by the Meeting of Waters in Brazil!</li>
+    <li>Developed Ordinary and Partial Differential Equation (PDE) model to simulate pollutant dispersion in a 1-d river (<a href="https://drive.google.com/file/d/1C7xJ_yqoz2SDxq49Gz58X2-Kux8JvYlP/view">Report Link ↗</a>)</li>
+    <li>Report is modelled after a mock examination paper, mainly focusing on both shell-balance technique to derive the equations, non-dimensionalization and analysing the formula at steady-state </li>
+</ul>
+</div>
+
+<div class="card">
+  <h3>Autoencoders and their applications (Sparse Autoencoders for Interpretability)</h3>
+  <p><em>40.319 Statistical and Machine Learning (Team Project)</em></p>
+  <ul>
+    <img src="images/sparseae.png" alt="Sparse AE" loading="lazy" style="width: 90%; height: auto;">
+    <li>Project inspired by the wide range of uses of autoencoders, from anomaly detection (Variation AE) to interpretable LLMs (Sparse AEs)</li>
+    <li>Additionally implemented Basic AE, Convolutional AE, and Sparse Autoencoder on MNIST dataset</li>
+    <li><a href="https://drive.google.com/file/d/1ye0f92ZdVEKk_1vNV1B1I1Fy8tA7TeSq/view?usp=sharing">Report Link ↗</a></li>
+</ul>
+</div>
+
+<div class="card">
+  <h3>Electric Vehicle Routing Optimization</h3>
+  <p><em>40.018 Heuristics & Systems Theory (Team Project)</em></p>
+  <ul class="tags">
+    <li>Python</li>
+    <li>Metaheuristics</li>
+  </ul>
+    <img src="images/EVRP.png" alt="EVRP" loading="lazy" style="width: 60%; height: auto;">
+
+  <ul> 
+    <li>Designed Metaheuristic Algorithms (Simulated Annealing, Ant-Colony Optimization) for the Electric Vehicle Routing Problem </li>
+    <li>Constrained to 50 delivery locations and 5 electric vehicles under battery and charging constraints, with some additional sensitvity analysis for varying problem sizes (<a href="https://drive.google.com/file/d/19b2I5kLFQZVHyOAUET1KbvQm47pcKKO-/view?usp=sharing">Report</a>)</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Epidemiology / Control Theory -- Studying the discrete-time SEIR model</h3>
+  <p><em>40.018 Heuristics & Systems Theory (Team Project)</em></p>
+  <ul class="tags">
+    <li>Matlab</li>
+  </ul>
+    <img src="images/SEIR.png" alt="SEIR" loading="lazy" style="width: 60%; height: auto;">
+  <ul> 
+    <li>Based mainly on control theory -- modifying the discrete-time SEIR Model to see underwhat conditions an endemic could be introduced, or steering to a disease-free equilibrium (<a href="https://drive.google.com/file/d/1x9WuY9O3mj8j9aruBbyHU05830l2lmNU/view?usp=sharing">Report</a>)</li>
+</ul>
+</div>
+
+<div class="card">
+    <h3>Renewable Energy Policy Optimization</h3>
+  <p><em>40.002 Optimization (Team Project)</em></p>
+  <ul class="tags">
+    <li>Julia (+ juMP package)</li>
+  </ul>
+    <img src="images/opti.png" alt="opti" loading="lazy" style="width: 60%; height: auto;">
+
+  <ul>
+    <li>Created Linear Program (LP) to determine the most cost-effective mix of renewable energy technologies for net-zero transition scenarios </li>
+    <li>Compared theoretical model to Singapore's public energy source mix data</li>
+    <li>Analysed tradeoffs between energy output, land usage and carbon emissions, and also seeing whether the conclusion(s) hold under different sensitvity analyses (<a href="https://drive.google.com/file/d/18Dzwf5H6bbQ2bbdSDe3te1u5-RHbWMia/view?usp=sharing">Report</a>)</li>
+  </ul>
+
+</div>
+  
+
+</body>
+</html>

@@ -4,94 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Personal Portfolio</title>
-  <style>
-    body {
-      max-width: 780px;
-      margin: 3rem auto;
-      padding: 0 1rem;
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
-      color: #222;
-    }
-    h1 { margin-bottom: 0; }
-    h2 { margin-bottom: 0; font-size: 1.2rem; }
-    .date { color: #666; margin: 0; }
-    p { margin: 0.3rem 0; }
-    a { color: #0645ad; }
+  <script data-goatcounter="https://thediresituation.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <link rel="stylesheet" href="styles.css">
 
-    .card {
-      border: 1px solid #ddd;
-      padding: 1rem;
-      margin: 2rem 0;
-    }
-    .card img {
-      display: block;
-      width: 80%;
-      /* aspect-ratio: 16 / 9; */
-      object-fit: cover;
-      /* border: 0.3px solid #eee; */
-      margin: 0.8rem auto;
-    }
-    .card h3 { margin: 0; font-size: 1rem; }
-    .card ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-    .card .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.6rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.card .tags li {
-  background: #f0f0f0;
-  color: #444;
-  font-size: 0.75rem;
-  padding: 0.15rem 0.6rem;
-  border-radius: 5px;
-}
-
-.subtitle {
-  color: #666;
-  margin: 0.2rem 0 0;
-}
-blockquote {
-  margin: 1.2rem 0;
-  padding: 0.1rem 0 0.1rem 1rem;
-  border-left: 3px solid #ddd;
-  color: #555;
-}
-blockquote p { margin: 0; }
-.links { margin: 1rem 0 0; }
-.section {
-  margin-top: 3rem;
-  padding-bottom: 0.3rem;
-  /* border-bottom: 1px solid #ddd; */
-}
-
-
-  </style>
+  <!-- Noto Sans Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+<script>
+  function filterProjects(theme, clickedBtn) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    clickedBtn.classList.add('active');
+
+    document.querySelectorAll('.card').forEach(card => {
+      const themes = (card.dataset.theme || '').split(' ');
+      if (theme === 'all' || themes.includes(theme)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+</script>
+
 <body>
 
-<h1>Kenneth Koh</h1>
-<p class="subtitle">Undergraduate at SUTD (Singapore University of Technology and Design) &middot; Sep 2023 – May 2027</p>
+  <h1>Kenneth Koh</h1>
+  <p class="subtitle">Undergraduate at SUTD (Singapore University of Technology and Design) &middot; Sep 2023 – May 2027</p>
 
-<blockquote>
-  <p>Course of Study: Engineering Systems and Design &middot Minor in Design Technology and Society</p>
-</blockquote>
+  <blockquote>
+    <p>Course of Study: Engineering Systems and Design &middot Minor in Design Technology and Society</p>
+  </blockquote>
 
-<p class="links">
-  <a href="mailto:kenneth_koh@mymail.sutd.edu.sg">Email</a> &middot;
-  <a href="https://github.com/andantemoss">GitHub</a> &middot;
-  <a href="https://linkedin.com/in/kenneth-koh-0705b832a">LinkedIn</a>
-</p>
+  <p class="links">
+    <a href="mailto:kenneth_koh@mymail.sutd.edu.sg">Email</a> &middot;
+    <a href="https://github.com/andantemoss">GitHub</a> &middot;
+    <a href="https://linkedin.com/in/kenneth-koh-0705b832a">LinkedIn</a>
+  </p>
 
-<h2 class="section">Projects</h2>
-
+  <h2 class="section">Projects</h2>
   <hr>
-  
 
-  <div class="card">
+  <!-- <div class="filters">
+    <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('usercentred', this)">User Research</button>
+    <button class="filter-btn" onclick="filterProjects('ml', this)">LLMs or ML</button>
+    <button class="filter-btn" onclick="filterProjects('simulation', this)">Simulation</button>
+    <button class="filter-btn" onclick="filterProjects('opti', this)">Optimization</button>
+    <button class="filter-btn" onclick="filterProjects('appliedmath', this)">Math Models</button>
+  </div> -->
+
+  <div class="card" data-theme="ml">
     <h3>GPT-2 Re-implementation and Multilingual Transfer Learning</h3>
     <p><em>50.040 Natural Language Processing (Team Project)</em></p>
     <ul class="tags">
@@ -100,11 +64,12 @@ blockquote p { margin: 0; }
       <li>GPT-2</li>
     </ul>
     <ul>
-      <li>Reimplemented GPT-2 and evaluated full fine-tuning and LoRA on XNLI, achieving 83.2% test accuracy. Analyzed multilingual vocabulary, tokenizer fertility and transformer interpretability. (<a href="https://drive.google.com/file/d/169LOAOBbz8bqfWPFutbZBYmeXlBLAT4y/view?usp=sharing">Report Link ↗</a>)</li>
+      <li>Reimplemented GPT-2 and evaluated full fine-tuning and LoRA on XNLI, achieving 83.2% test accuracy </li>
+      <li>Analyzed multilingual vocabulary, tokenizer fertility and transformer interpretability (<a href="https://drive.google.com/file/d/169LOAOBbz8bqfWPFutbZBYmeXlBLAT4y/view?usp=sharing">Report Link ↗</a>)</li>
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="usercentred">
     <h3>Human Factors Study of Reading Interfaces </h3>
     <p><em>50.006 User Interface Implementation and Design (Human-Computer Interaction)</em></p>
 
@@ -118,18 +83,19 @@ blockquote p { margin: 0; }
     </ul>
     <img src="images/uiux.png" alt="UserInterfaceHeatmap" loading="lazy" style="width: 70%; height: auto;">
     <ul>
-    <li>Built a reading tool and conducted 3 rounds of user studies with 25+ prolific crowdsourced and in-person sessions to evaluate the impact of interface layout on focus and reading comprehension. (<a href="https://drive.google.com/file/d/1WX0RYN4d3qYz6pxSQX2hbW4WxDo_lihO/view?usp=sharing">Poster ↗</a>)</li>
+    <li>Built a reading tool and conducted 3 rounds of user studies with 25+ prolific via crowdsourcing and in-person to evaluate the impact of interface layout on focus and reading comprehension (<a href="https://drive.google.com/file/d/1WX0RYN4d3qYz6pxSQX2hbW4WxDo_lihO/view?usp=sharing">Poster ↗</a>)</li>
       <li><a href="https://adc393f7.weread-app-80o.pages.dev">Demo Link ↗</a></li>
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="ml simulation">
     <h3>How Well Do LLM Agents Simulate Survey Responses after a Healthcare Intervention?</h3>
     <p><em>A*STAR Genome Institute of Singapore (Internship)</em></p>
     <ul class="tags">
     <li>Python</li>
     <li>Local LLMs</li>
     <li>Statsmodels</li>
+    <li>Pandas</li>
   </ul>
     <img src="images/llm_soc.png" alt="Poster for the reading interface study" loading="lazy" style="width: 90%; height: auto;">
 
@@ -137,56 +103,98 @@ blockquote p { margin: 0; }
         <li>Research conducted as part of A*STAR Research Internship (<a href="https://arxiv.org/abs/2609.07141">ArXiv Preprint ↗</a>)</li>
         <li>Aimed to study suitability of using Local LLM Agents to study receptiveness to public health awareness material(s)</li>
     </ul>
-    </div>
+  </div>
 
-<div class="card">
-  <h3>River Pollution Modelling using PDEs / ODEs</h3>
-  <p><em>99.500 Applied Mathematics for Engineering (Team Project)</em></p>
-   <ul class="tags">
-    <li>Python</li>
-    <li>Numpy</li>
-    <li>Matplotlib</li>
+  <div class="card" data-theme="appliedmath">
+    <h3>River Pollution Modelling using PDEs / ODEs</h3>
+    <p><em>99.500 Applied Mathematics for Engineering (Team Project)</em></p>
+    <ul class="tags">
+      <li>Python</li>
+      <li>Numpy</li>
+      <li>Matplotlib</li>
+    </ul>
+    <ul>
+      <img src="images/river_pollution.png" alt="River pollution" loading="lazy" style="width: 60%; height: auto;">
+      <li>Inspired by the Meeting of Waters in Brazil</li>
+      <li>Developed Ordinary and Partial Differential Equation (PDE) model to simulate pollutant dispersion in a 1-d river (<a href="https://drive.google.com/file/d/1C7xJ_yqoz2SDxq49Gz58X2-Kux8JvYlP/view">Report Link ↗</a>)</li>
+      <li>Report is modelled after a mock examination paper, mainly focusing on both shell-balance technique to derive the equations, non-dimensionalization and analysing the formula at steady-state </li>
   </ul>
-  <ul>
-    <img src="images/river_pollution.png" alt="River pollution" loading="lazy" style="width: 60%; height: auto;">
-    <li>Inspired by the Meeting of Waters in Brazil</li>
-    <li>Developed Ordinary and Partial Differential Equation (PDE) model to simulate pollutant dispersion in a 1-d river (<a href="https://drive.google.com/file/d/1C7xJ_yqoz2SDxq49Gz58X2-Kux8JvYlP/view">Report Link ↗</a>)</li>
-    <li>Report is modelled after a mock examination paper, mainly focusing on both shell-balance technique to derive the equations, non-dimensionalization and analysing the formula at steady-state </li>
-</ul>
-</div>
+  </div>
 
-<div class="card">
-  <h3>Autoencoders and their applications (Sparse Autoencoders for Interpretability)</h3>
-  <p><em>40.319 Statistical and Machine Learning (Team Project)</em></p>
-  <ul class="tags">
-    <li>Python</li>
-    <li>Keras (Tensorflow)</li>
+   <div class="card" data-theme="appliedmath usercentred">
+      <h3>Mixed Methods Research of T2DM Patients in a telemonitoring programme </h3>
+      <p><em>MOH Office for Healthcare Transformation (Internship)</em></p>
+      <ul class="tags">
+      <li>R</li>
+      <li>Time Motion Study</li>
+      <li>Qualitative Interviews</li>
+      <li>Rapid Ethnographic Assessments</li>
+      <li>Zero-Inflated Models</li>
+      <li>Generalised-Linear Model (Log-Link)</li>
+    </ul>
+      <ul>
+          <li>Conducted qualitative and quantitative research, including literature reviews, >10 qualitative interviews, rapid ethnographic  assessments, time-motion studies and user journey mapping to inform and evaluate effectiveness of PTEC-DM (telemonitoring) Diabetes Programme </li>
+          <li>Performed statistical data analysis using R to assess habituation and outcomes of patients who were lost to follow up from the PTEC-HT Hypertension Programme</li>
+      </ul>
+  </div>
+
+  <div class="card" data-theme="ml">
+    <h3>Autoencoders and their applications (Sparse Autoencoders for Interpretability)</h3>
+    <p><em>40.319 Statistical and Machine Learning (Team Project)</em></p>
+    <ul class="tags">
+      <li>Python</li>
+      <li>Keras (Tensorflow)</li>
+    </ul>
+    <ul>
+      <img src="images/sparseae.png" alt="Sparse AE" loading="lazy" style="width: 90%; height: auto;">
+      <li>Project inspired by the wide range of uses of autoencoders (AE), from anomaly detection (Variation AE) to interpretable LLMs (Sparse AEs)</li>
+      <li>Additionally implemented Basic Convolutional Denoising AE, and Sparse AE on MNIST dataset</li>
+      <li><a href="https://drive.google.com/file/d/1ye0f92ZdVEKk_1vNV1B1I1Fy8tA7TeSq/view?usp=sharing">Report Link ↗</a></li>
   </ul>
-  <ul>
-    <img src="images/sparseae.png" alt="Sparse AE" loading="lazy" style="width: 90%; height: auto;">
-    <li>Project inspired by the wide range of uses of autoencoders (AE), from anomaly detection (Variation AE) to interpretable LLMs (Sparse AEs)</li>
-    <li>Additionally implemented Basic Convolutional Denoising AE, and Sparse AE on MNIST dataset</li>
-    <li><a href="https://drive.google.com/file/d/1ye0f92ZdVEKk_1vNV1B1I1Fy8tA7TeSq/view?usp=sharing">Report Link ↗</a></li>
-</ul>
-</div>
+  </div>
 
-<div class="card">
-  <h3>Electric Vehicle Routing Optimization</h3>
-  <p><em>40.018 Heuristics & Systems Theory (Team Project)</em></p>
-  <ul class="tags">
-    <li>Python</li>
-    <li>Metaheuristics</li>
-    <li>Gurobi (Linear Programming)</li>
-  </ul>
-    <img src="images/EVRP.png" alt="EVRP" loading="lazy" style="width: 60%; height: auto;">
+  <div class="card" data-theme="simulation">
+    <h3>Discrete Event Simulation of Serangoon MRT Station</h3>
+    <p><em>40.015 Simulation Modelling and Analysis (Team Project)</em></p>
+    <ul class="tags">
+      <li>Discrete Event Simulation</li>
+      <li>JaamSim</li>
+      <li>Python</li>
+      <li>Pandas</li>
+    </ul>
+    <iframe
+      src="https://www.youtube.com/embed/fgBrnbiewXQ"
+      title="Discrete Event Simulation of Serangoon MRT Station"
+      loading="lazy"
+      style="width: 90%; aspect-ratio: 16 / 9; border: 0; display: block; margin: 16px auto;"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+    <ul>
+      <li>Modelled Serangoon MRT Station (NEL, CCL) using a <em>discrete event</em> approach with various assumptions i.e. passengers cannot u-turn, lifts are excluded</li>
+      <li>Statistical Analysis of comparative scenarios -- increasing the number of escalators, train interarrival frequency,  both escalators and train frequency, and conclude that train interarrival frequency has the largest impact on station crowding</li>
+    </ul>
+  </div>
 
-  <ul> 
-    <li>Designed Metaheuristic Algorithms (Simulated Annealing, Ant-Colony Optimization) for the Electric Vehicle Routing Problem </li>
-    <li>Constrained to 50 delivery locations and 5 electric vehicles under battery and charging constraints, with some additional sensitivity analysis for varying problem sizes (<a href="https://drive.google.com/file/d/19b2I5kLFQZVHyOAUET1KbvQm47pcKKO-/view?usp=sharing">Report Link ↗</a>)</li>
-  </ul>
-</div>
 
-  <div class="card">
+  <div class="card" data-theme="opti ml">
+    <h3>Electric Vehicle Routing Optimization</h3>
+    <p><em>40.018 Heuristics & Systems Theory (Team Project)</em></p>
+    <ul class="tags">
+      <li>Python</li>
+      <li>Metaheuristics</li>
+      <li>Gurobi (Linear Programming)</li>
+    </ul>
+      <img src="images/EVRP.png" alt="EVRP" loading="lazy" style="width: 60%; height: auto;">
+
+    <ul> 
+      <li>Designed Metaheuristic Algorithms (Simulated Annealing, Ant-Colony Optimization) for the Electric Vehicle Routing Problem </li>
+      <li>Constrained to 50 delivery locations and 5 electric vehicles under battery and charging constraints, with some additional sensitivity analysis for varying problem sizes (<a href="https://drive.google.com/file/d/19b2I5kLFQZVHyOAUET1KbvQm47pcKKO-/view?usp=sharing">Report Link ↗</a>)</li>
+    </ul>
+  </div>
+
+  <div class="card" data-theme="appliedmath">
     <h3>Epidemiology / Control Theory -- Discrete-time SEIR model</h3>
     <p><em>40.018 Heuristics & Systems Theory (Team Project)</em></p>
     <ul class="tags">
@@ -198,7 +206,7 @@ blockquote p { margin: 0; }
     </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="appliedmath ml">
       <h3>Modelling Discrete Choice Experiments among car safety features (Conjoint Survey) </h3>
       <p><em>40.016 The Analytics Edge (Team Project)</em></p>
       <ul class="tags">
@@ -216,7 +224,7 @@ blockquote p { margin: 0; }
       </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="opti">
       <h3>Renewable Energy Policy Optimization</h3>
       <p><em>40.002 Optimization (Team Project)</em></p>
       <ul class="tags">
@@ -230,7 +238,7 @@ blockquote p { margin: 0; }
       </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="ml">
       <h3>Carbon Emission Reduction from Cement Pumpers through Forecasting</h3>
       <p><em>40.011 Data and Business Analytics (Team Project with SLB)</em></p>
       <ul class="tags">
@@ -238,6 +246,8 @@ blockquote p { margin: 0; }
         <li>R</li>
         <li>Keras</li>
         <li>LSTM</li>
+        <li>dplyr</li>
+        <li>ggplot2</li>
       </ul>
         <img src="images/DBA.png" alt="DBA" loading="lazy" style="width: 60%; height: auto;">
       <ul>
@@ -261,7 +271,7 @@ blockquote p { margin: 0; }
       </ul>
   </div>
 
-  <div class="card">
+  <div class="card" data-theme="usercentred">
       <h3>Enhancing design of underpass at Changi Business Park</h3>
       <p><em>3.007 "double-07" Design Thinking and Innovation (Team Project)</em></p>
 
